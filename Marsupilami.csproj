@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Project settings: a window application, .NET 10 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Marsupilami</AssemblyName>
+  </PropertyGroup>
+
+  <!-- The details and the icon of the exe file -->
+  <PropertyGroup>
+    <Product>Marsupilami</Product>
+    <AssemblyTitle>Marsupilami</AssemblyTitle>
+    <Description>A one-button street runner with a gravity flip.</Description>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- The icon of the window and the taskbar (MonoGame looks for these names) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Icon.ico">
+      <LogicalName>Icon.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icon.bmp">
+      <LogicalName>Icon.bmp</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- The pictures are copied to the Assets folder next to the game -->
+  <ItemGroup>
+    <None Remove="kedi-oyunu-cizimler\**" />
+    <None Include="kedi-oyunu-cizimler\**\*.png" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The sounds are copied to Assets\ses -->
+  <ItemGroup>
+    <None Remove="kedi-oyunu-sesler\**" />
+    <None Include="kedi-oyunu-sesler\*.wav;kedi-oyunu-sesler\*.ogg" Link="Assets\ses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The only library we use: MonoGame (window, drawing, input, sound) -->
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.5.1" />
+  </ItemGroup>
+
+</Project>
